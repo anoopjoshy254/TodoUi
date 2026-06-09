@@ -1,0 +1,36 @@
+.navbar {
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+  padding: 1rem 0;
+}
+
+.navbar-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand { font-weight: bold; font-size: 1.2rem; }
+.navbar-brand span { font-weight: normal; }
+
+.navbar-menu { display: flex; gap: 1rem; align-items: center; }
+
+.nav-link, .btn-logout {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-link:hover, .btn-logout:hover { color: var(--text); text-decoration: none; }
+
+.btn-register {
+  color: #fff;
+  background: var(--accent);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+}
+.btn-register:hover { color: #fff; opacity: 0.8; }

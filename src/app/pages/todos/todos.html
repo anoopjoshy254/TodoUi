@@ -1,0 +1,22 @@
+<app-navbar></app-navbar>
+
+<div class="todos-container">
+  <div class="todos-card">
+    <h1 class="todos-header">Tasks</h1>
+    
+    <app-todo-form (add)="addTodo($event)"></app-todo-form>
+
+    <div class="todos-list">
+      <div *ngIf="todos.length === 0" class="empty-state">
+        <p>You're all caught up! Add a new task above.</p>
+      </div>
+      
+      <app-todo-item 
+        *ngFor="let todo of todos" 
+        [todo]="todo" 
+        (toggle)="toggleTodo($event)" 
+        (delete)="deleteTodo($event)">
+      </app-todo-item>
+    </div>
+  </div>
+</div>

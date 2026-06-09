@@ -1,0 +1,23 @@
+.todos-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.todos-card {
+  width: 100%;
+  max-width: 600px;
+}
+
+.todos-header {
+  margin: 0 0 2rem;
+  font-size: 2rem;
+}
+
+.todos-list { display: flex; flex-direction: column; }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-light);
+  padding: 2rem 0;
+}
