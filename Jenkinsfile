@@ -13,24 +13,28 @@ pipeline {
         }
 
         stage('Install & Test (Angular)') {
-            agent {
-                docker { 
-                    image 'node:20-alpine' 
-                    // Need a browser image if tests were to run headless chrome, 
-                    // e.g. markhobson/node-chrome. For simplicity using standard node.
-                }
-            }
             steps {
-                sh 'npm ci'
-                // Angular tests require Chrome binaries which are not in standard node:alpine
-                // sh 'npm run test -- --watch=false --browsers=ChromeHeadless'
+                // Determine if we are on Windows or Linux
+                script {
+                    if (isUnix()) {
+                        sh 'npm ci'
+                        // sh 'npm run test -- --watch=false --browsers=ChromeHeadless'
+                    } else {
+                        bat 'npm ci'
+                        // bat 'npm run test -- --watch=false --browsers=ChromeHeadless'
+                    }
+                }
             }
         }
 
         stage('Docker Build') {
             steps {
                 script {
-                    docker.build("${DOCKER_IMAGE}")
+                    if (isUnix()) {
+                        sh "docker build -t ${DOCKER_IMAGE} ."
+                    } else {
+                        bat "docker build -t ${DOCKER_IMAGE} ."
+                    }
                 }
             }
         }
