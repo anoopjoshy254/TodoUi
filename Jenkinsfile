@@ -47,8 +47,8 @@ pipeline {
                         sh "docker rm todo-frontend || true"
                         sh "docker run -d --name todo-frontend -p 4200:80 ${DOCKER_IMAGE}"
                     } else {
-                        bat "docker stop todo-frontend 2>NUL || rem"
-                        bat "docker rm todo-frontend 2>NUL || rem"
+                        bat "docker stop todo-frontend 2>NUL || exit 0"
+                        bat "docker rm todo-frontend 2>NUL || exit 0"
                         bat "docker run -d --name todo-frontend -p 4200:80 ${DOCKER_IMAGE}"
                     }
                 }
